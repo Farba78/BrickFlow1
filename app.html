@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrickFlow – Panel inwestora</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonty w stylu private banking -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body class="app-shell">
+
+  <!-- GÓRNY PASEK -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">BF</div>
+        <div class="brand-text">
+          <div class="brand-name">BrickFlow</div>
+          <div class="brand-tagline">Private Real Estate Investing</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-name">Szymon Farion</div>
+          <div class="user-role">Klient indywidualny</div>
+        </div>
+        <div class="user-avatar">SF</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAWIGACJA GŁÓWNA -->
+  <nav class="main-nav">
+    <div class="container main-nav-inner">
+      <a href="app.html" class="nav-link nav-link-active">Panel główny</a>
+      <a href="moje-nieruchomosci.html" class="nav-link">Moje nieruchomości</a>
+      <a href="finanse-cashflow.html" class="nav-link">Finanse i cashflow</a>
+      <a href="rynek-nieruchomosci.html" class="nav-link">Rynek nieruchomości</a>
+      <button class="nav-link">Newsy i analizy</button>
+      <button class="nav-link">Partnerzy i doradcy</button>
+    </div>
+  </nav>
+
+  <!-- GŁÓWNA CZĘŚĆ PANELU -->
+  <main class="app-main">
+    <div class="container app-main-inner">
+
+      <!-- SEKCJA: PANEL GŁÓWNY -->
+      <section aria-labelledby="dashboard-title" class="section">
+        <header class="section-header">
+          <p class="section-eyebrow">BrickFlow Private</p>
+          <h1 id="dashboard-title">Panel główny</h1>
+          <p class="section-lead">
+            Skoncentrowany widok Twojego portfela nieruchomości: wartość, wynik, liczba aktywów
+            oraz kluczowe informacje rynkowe.
+          </p>
+        </header>
+
+        <!-- PODSUMOWANIE PORTFELA -->
+        <section class="card card-summary" aria-labelledby="summary-title">
+          <header class="card-header">
+            <h2 id="summary-title">Podsumowanie portfela</h2>
+          </header>
+
+          <div class="summary-layout">
+            <!-- GŁÓWNA WARTOŚĆ -->
+            <div class="summary-main">
+              <div class="summary-label">Wartość portfela</div>
+              <div class="summary-amount">142 350 zł</div>
+              <div class="summary-row">
+                <span>Wynik od początku</span>
+                <span class="summary-pill-positive">+12,4%</span>
+              </div>
+            </div>
+
+            <!-- METRYKI SZCZEGÓŁOWE -->
+            <dl class="summary-metrics">
+              <div class="metric">
+                <dt>Zainwestowany kapitał</dt>
+                <dd>126 600 zł</dd>
+              </div>
+              <div class="metric">
+                <dt>Liczba nieruchomości</dt>
+                <dd>4</dd>
+              </div>
+              <div class="metric">
+                <dt>Zysk z najmu (12 m-cy)</dt>
+                <dd>8 240 zł</dd>
+              </div>
+              <div class="metric">
+                <dt>Zysk kapitałowy</dt>
+                <dd>7 510 zł</dd>
+              </div>
+              <div class="metric">
+                <dt>Średni yield z najmu</dt>
+                <dd>6,9% / rok</dd>
+              </div>
+              <div class="metric">
+                <dt>Środki dostępne do wypłaty</dt>
+                <dd>4 320 zł</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- WYKRES (PLACEHOLDER) -->
+                   <!-- ZESTAWIENIE PERFORMANCE ZAMIAST WYKRESU -->
+          <div class="summary-chart">
+            <div class="summary-chart-top">
+              <div>
+                <div class="chart-title">Wartość portfela w czasie</div>
+                <div class="chart-subtitle">
+                  Zestawienie zmian wartości portfela z podziałem na okresy.
+                </div>
+              </div>
+              <div class="chart-range">
+                <button class="chip chip-active">6M</button>
+                <button class="chip">1R</button>
+                <button class="chip">3L</button>
+                <button class="chip">Całość</button>
+              </div>
+            </div>
+
+            <div class="performance-table">
+              <div class="perf-row perf-row-head">
+                <span>Okres</span>
+                <span>Wartość na początku</span>
+                <span>Wpłaty / wypłaty netto</span>
+                <span>Wartość na koniec</span>
+                <span>Wynik</span>
+              </div>
+              <div class="perf-row">
+                <span>6 miesięcy</span>
+                <span>128 900 zł</span>
+                <span>+ 4 200 zł</span>
+                <span>142 350 zł</span>
+                <span class="perf-positive">+ 6,4%</span>
+              </div>
+              <div class="perf-row">
+                <span>1 rok</span>
+                <span>119 300 zł</span>
+                <span>+ 7 300 zł</span>
+                <span>142 350 zł</span>
+                <span class="perf-positive">+ 12,4%</span>
+              </div>
+              <div class="perf-row">
+                <span>3 lata</span>
+                <span>96 800 zł</span>
+                <span>+ 18 500 zł</span>
+                <span>142 350 zł</span>
+                <span class="perf-positive">+ 27,0%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- MOJE NIERUCHOMOŚCI – PREMIUM LISTA -->
+        <section class="card" aria-labelledby="assets-title">
+          <header class="card-header">
+            <h2 id="moje-nieruchomosci">Moje nieruchomości</h2>
+          </header>
+
+          <div class="property-list">
+            <article class="property-row">
+              <div class="property-info">
+                <div class="property-thumb property-thumb-1"></div>
+                <div class="property-text">
+                  <h3>Warszawa, Mokotów – 2 pokoje</h3>
+                  <p>Najem długoterminowy · stabilny najemca</p>
+                  <span class="property-tag">Mieszkanie · 48 m²</span>
+                </div>
+              </div>
+              <div class="property-yield">
+                <span class="property-label">Yield</span>
+                <span class="property-value">6,4% / rok</span>
+              </div>
+              <div class="property-share">
+                <span class="property-label">Twój udział</span>
+                <span class="property-value">52 800 zł</span>
+              </div>
+            </article>
+
+            <article class="property-row">
+              <div class="property-info">
+                <div class="property-thumb property-thumb-2"></div>
+                <div class="property-text">
+                  <h3>Kraków, Podgórze – kawalerka</h3>
+                  <p>Najem krótkoterminowy · zarządca operacyjny</p>
+                  <span class="property-tag">Mieszkanie · 32 m²</span>
+                </div>
+              </div>
+              <div class="property-yield">
+                <span class="property-label">Yield</span>
+                <span class="property-value">8,9% / rok</span>
+              </div>
+              <div class="property-share">
+                <span class="property-label">Twój udział</span>
+                <span class="property-value">31 400 zł</span>
+              </div>
+            </article>
+
+            <article class="property-row">
+              <div class="property-info">
+                <div class="property-thumb property-thumb-3"></div>
+                <div class="property-text">
+                  <h3>Wrocław, centrum – lokal usługowy</h3>
+                  <p>Najem korporacyjny · umowa 5-letnia</p>
+                  <span class="property-tag">Lokal usługowy · 80 m²</span>
+                </div>
+              </div>
+              <div class="property-yield">
+                <span class="property-label">Yield</span>
+                <span class="property-value">7,3% / rok</span>
+              </div>
+              <div class="property-share">
+                <span class="property-label">Twój udział</span>
+                <span class="property-value">24 150 zł</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        
+        <!-- OSTATNIE OPERACJE (SZKIC) -->
+        <section class="card" aria-labelledby="activity-title">
+          <header class="card-header">
+            <h2 id="activity-title">Ostatnie operacje</h2>
+          </header>
+
+          <div class="table">
+            <div class="table-row table-head">
+              <span>Data</span>
+              <span>Operacja</span>
+              <span>Nieruchomość</span>
+              <span>Kwota</span>
+            </div>
+            <div class="table-row">
+              <span>12.11.2025</span>
+              <span>Dystrybucja czynszu</span>
+              <span>Warszawa, Mokotów – 2 pokoje</span>
+              <span class="amount-positive">+ 420 zł</span>
+            </div>
+            <div class="table-row">
+              <span>02.11.2025</span>
+              <span>Zakup „cegiełek”</span>
+              <span>Gdańsk, Przymorze – 3 pokoje</span>
+              <span class="amount-negative">– 2 000 zł</span>
+            </div>
+            <div class="table-row">
+              <span>28.10.2025</span>
+              <span>Reinwestycja zysku</span>
+              <span>Kraków, Podgórze – kawalerka</span>
+              <span class="amount-negative">– 380 zł</span>
+            </div>
+            <div class="table-row">
+              <span>15.10.2025</span>
+              <span>Wypłata na konto</span>
+              <span>Portfel</span>
+              <span class="amount-negative">– 1 200 zł</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEWSY (SZKIC) -->
+        <section class="card" aria-labelledby="news-title">
+          <header class="card-header">
+            <h2 id="news-title">Newsy rynkowe</h2>
+          </header>
+
+          <div class="news-list">
+            <article class="news-item">
+              <div class="news-tag">Stopy procentowe</div>
+              <h3>RPP pozostawia stopy bez zmian</h3>
+              <p>Decyzja stabilizuje koszt finansowania nieruchomości w najbliższych kwartałach.</p>
+              <div class="news-meta">Dzisiaj</div>
+            </article>
+
+            <article class="news-item">
+              <div class="news-tag">Rynek najmu</div>
+              <h3>Silny popyt na mieszkania 2-pokojowe</h3>
+              <p>Wzrost zapytań najemców w dużych miastach – szczególnie w segmencie 2-pokoi.</p>
+              <div class="news-meta">Wczoraj</div>
+            </article>
+          </div>
+        </section>
+
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

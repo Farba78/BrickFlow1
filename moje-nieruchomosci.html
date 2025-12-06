@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrickFlow – Moje Nieruchomości</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonty w stylu private banking -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* === MOJE NIERUCHOMOŚCI – SZCZEGÓŁOWA STRONA === */
+
+    .properties-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Główna karta własności */
+    .property-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .property-card:hover {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+      border-color: var(--navy);
+    }
+
+    /* Główny rząd właściwości */
+    .property-card-main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .property-card-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .property-card-thumbnail {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .property-card-text h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .property-card-text p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Sekcja danych inwestycji */
+    .property-investment-data {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .investment-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .investment-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .investment-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .investment-value.date {
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .investment-value.brick-count {
+      color: var(--gold);
+    }
+
+    .investment-value.amount {
+      color: var(--positive);
+    }
+
+    /* Przycisk Details */
+    .property-details-btn {
+      padding: 8px 16px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .property-details-btn:hover {
+      background: #1f2937;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    .property-details-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Panel szczegółów (rozwijany) */
+    .property-details-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      background: var(--surface-soft);
+    }
+
+    .property-details-panel.expanded {
+      max-height: 1000px;
+      padding: 20px;
+    }
+
+    .property-details-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .detail-row dt {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .detail-row dd {
+      margin: 0;
+      color: var(--text-main);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-row dd.positive {
+      color: var(--positive);
+    }
+
+    .detail-row dd.negative {
+      color: var(--negative);
+    }
+
+    .detail-row dd.highlight {
+      color: var(--gold);
+    }
+
+    /* Sekcja metryki */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-box-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-box-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-box-value.positive {
+      color: var(--positive);
+    }
+
+    .metric-box-value.negative {
+      color: var(--negative);
+    }
+
+    /* Tabela wydajności */
+    .performance-details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      grid-column: 1 / -1;
+    }
+
+    .performance-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .performance-row:last-child {
+      border-bottom: none;
+    }
+
+    .performance-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .performance-value {
+      text-align: right;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Notatki i dodatkowe informacje */
+    .property-notes {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: #92400e;
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .property-notes::before {
+      content: "ℹ";
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .property-card-main {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+        gap: 16px;
+      }
+
+      .property-investment-data {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .property-card-main {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+
+      .property-investment-data {
+        grid-template-columns: 1fr;
+        order: 3;
+        grid-column: 1 / -1;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .property-details-content {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .property-card-main {
+        grid-template-columns: 1fr;
+      }
+
+      .property-details-btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <script defer src="moje-nieruchomosci.js"></script>
+</head>
+<body class="app-shell">
+
+  <!-- GÓRNY PASEK -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">BF</div>
+        <div class="brand-text">
+          <div class="brand-name">BrickFlow</div>
+          <div class="brand-tagline">Private Real Estate Investing</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-name">Szymon Farion</div>
+          <div class="user-role">Klient indywidualny</div>
+        </div>
+        <div class="user-avatar">SF</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAWIGACJA GŁÓWNA -->
+  <nav class="main-nav">
+    <div class="container main-nav-inner">
+      <a href="app.html" class="nav-link">Panel główny</a>
+      <a href="moje-nieruchomosci.html" class="nav-link nav-link-active">Moje nieruchomości</a>
+      <a href="finanse-cashflow.html" class="nav-link">Finanse i cashflow</a>
+      <a href="rynek-nieruchomosci.html" class="nav-link">Rynek nieruchomości</a>
+      <button class="nav-link">Newsy i analizy</button>
+      <button class="nav-link">Partnerzy i doradcy</button>
+    </div>
+  </nav>
+
+  <!-- GŁÓWNA CZĘŚĆ PANELU -->
+  <main class="app-main">
+    <div class="container app-main-inner">
+
+      <!-- SEKCJA: MOJE NIERUCHOMOŚCI -->
+      <section aria-labelledby="properties-title" class="section">
+        <header class="section-header">
+          <p class="section-eyebrow">BrickFlow Private</p>
+          <h1 id="properties-title">Moje nieruchomości</h1>
+          <p class="section-lead">
+            Pełna lista Twoich inwestycji w nieruchomości. Sprawdź szczegółowe informacje,
+            daty zakupów cegiełek, ilości oraz zwroty z każdej nieruchomości.
+          </p>
+        </header>
+
+        <!-- KARTY NIERUCHOMOŚCI -->
+        <div class="card">
+          <div class="properties-container" id="properties-list">
+            <!-- Karty będą renderowane przez JavaScript -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrickFlow – Finanse i Cashflow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonty w stylu private banking -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* === FINANSE I CASHFLOW – STRONA FINANSOWA === */
+
+    .finance-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .finance-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .finance-card.primary {
+      background: radial-gradient(circle at top left, #111827, #1f2937 55%, #020617 100%);
+      color: #e5e7eb;
+      border: 1px solid rgba(199, 163, 90, 0.3);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+      grid-column: span 2;
+    }
+
+    .finance-card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .finance-card.primary .finance-card-label {
+      color: #9ca3af;
+    }
+
+    .finance-card-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .finance-card.primary .finance-card-value {
+      font-size: 32px;
+      color: #f3f4f6;
+      letter-spacing: -0.02em;
+    }
+
+    .finance-card-change {
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .finance-card-change.positive {
+      color: var(--positive);
+    }
+
+    .finance-card-change.negative {
+      color: var(--negative);
+    }
+
+    /* Tabela cashflow */
+    .cashflow-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .cashflow-chart {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .cashflow-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .cashflow-period-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .period-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .period-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .period-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Wykres słupkowy */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 8px;
+      height: 200px;
+      margin: 16px 0;
+    }
+
+    .bar-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      background: linear-gradient(180deg, var(--navy), #1f2937);
+      border-radius: 4px 4px 0 0;
+      transition: opacity 0.2s ease;
+      cursor: pointer;
+      min-height: 20px;
+    }
+
+    .bar:hover {
+      opacity: 0.8;
+    }
+
+    .bar-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Tabela transakcji */
+    .transactions-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .transactions-table th {
+      background: #f9fafb;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .transactions-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .transactions-table tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    .transaction-date {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .transaction-type {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .transaction-amount {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .transaction-amount.income {
+      color: var(--positive);
+    }
+
+    .transaction-amount.expense {
+      color: var(--negative);
+    }
+
+    /* Prognozy */
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .forecast-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .forecast-period {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .forecast-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .forecast-change {
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .forecast-change.positive {
+      color: var(--positive);
+    }
+
+    /* Metryki wydajności */
+    .performance-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .metric-value.positive {
+      color: var(--positive);
+    }
+
+    .metric-value.negative {
+      color: var(--negative);
+    }
+
+    /* Alerty i ostrzeżenia */
+    .alert-box {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .alert-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .alert-content {
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .alert-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Sekcje */
+    .section-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    /* Legenda */
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .finance-dashboard {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+
+      .finance-card.primary {
+        grid-column: span 1;
+      }
+
+      .cashflow-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-wrapper {
+        padding: 16px;
+      }
+
+      .transactions-table {
+        font-size: 11px;
+      }
+
+      .transactions-table th,
+      .transactions-table td {
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .finance-dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .finance-card.primary {
+        grid-column: span 1;
+      }
+
+      .bar-chart {
+        height: 150px;
+      }
+
+      .forecast-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Link style */
+    .link-value {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .link-value:hover {
+      opacity: 0.8;
+    }
+  </style>
+  <script defer src="finanse-cashflow.js"></script>
+</head>
+<body class="app-shell">
+
+  <!-- GÓRNY PASEK -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">BF</div>
+        <div class="brand-text">
+          <div class="brand-name">BrickFlow</div>
+          <div class="brand-tagline">Private Real Estate Investing</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-info">
+          <div class="user-name">Szymon Farion</div>
+          <div class="user-role">Klient indywidualny</div>
+        </div>
+        <div class="user-avatar">SF</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAWIGACJA GŁÓWNA -->
+  <nav class="main-nav">
+    <div class="container main-nav-inner">
+      <a href="app.html" class="nav-link">Panel główny</a>
+      <a href="moje-nieruchomosci.html" class="nav-link">Moje nieruchomości</a>
+      <a href="finanse-cashflow.html" class="nav-link nav-link-active">Finanse i cashflow</a>
+      <a href="rynek-nieruchomosci.html" class="nav-link">Rynek nieruchomości</a>
+      <button class="nav-link">Newsy i analizy</button>
+      <button class="nav-link">Partnerzy i doradcy</button>
+    </div>
+  </nav>
+
+  <!-- GŁÓWNA CZĘŚĆ PANELU -->
+  <main class="app-main">
+    <div class="container app-main-inner">
+
+      <!-- SEKCJA: FINANSE I CASHFLOW -->
+      <section aria-labelledby="finance-title" class="section">
+        <header class="section-header">
+          <p class="section-eyebrow">BrickFlow Private</p>
+          <h1 id="finance-title">Finanse i Cashflow</h1>
+          <p class="section-lead">
+            Kompleksny przegląd Twoich finansów: wartość portfela, przepływy pieniężne,
+            prognozy oraz szczegółowa analiza dochodów i wydatków.
+          </p>
+        </header>
+
+        <!-- KARTY GŁÓWNE METRYKI -->
+        <div class="finance-dashboard" id="finance-dashboard">
+          <!-- Renderowane przez JavaScript -->
+        </div>
+
+        <!-- ALERT BOX -->
+        <div class="alert-box">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-content">
+            <div class="alert-title">Rekomendacja: Przewartościowanie portfela</div>
+            <span>W ciągu 2 lat podatek od nieruchomości w Wrocławiu wzrośnie o 15%. Rozważ restrukturyzację.</span>
+          </div>
+        </div>
+
+        <!-- SEKCJA CASHFLOW -->
+        <div class="section-wrapper">
+          <div class="section-title">Przepływy pieniężne</div>
+          
+          <div class="cashflow-period-selector">
+            <button class="period-btn active" data-period="month">Ten miesiąc</button>
+            <button class="period-btn" data-period="quarter">Ten kwartał</button>
+            <button class="period-btn" data-period="year">Ten rok</button>
+            <button class="period-btn" data-period="all">Całość</button>
+          </div>
+
+          <div class="bar-chart" id="cashflow-chart">
+            <!-- Renderowane przez JavaScript -->
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <div class="legend-color" style="background: #15803d;"></div>
+              <span>Przychody z wynajmu</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #b91c1c;"></div>
+              <span>Koszty operacyjne</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: #101827;"></div>
+              <span>Cashflow netto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKCJA PROGNOZY -->
+        <div class="section-wrapper">
+          <div class="section-title">Prognozy na kolejne okresy</div>
+          <div class="forecast-grid" id="forecast-grid">
+            <!-- Renderowane przez JavaScript -->
+          </div>
+        </div>
+
+        <!-- SEKCJA METRYKI WYDAJNOŚCI -->
+        <div class="section-wrapper">
+          <div class="section-title">Metryki wydajności</div>
+          <div class="performance-metrics" id="performance-metrics">
+            <!-- Renderowane przez JavaScript -->
+          </div>
+        </div>
+
+        <!-- SEKCJA TRANSAKCJE -->
+        <div class="section-wrapper">
+          <div class="section-title">Historia transakcji</div>
+          <div style="overflow-x: auto;">
+            <table class="transactions-table" id="transactions-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Typ</th>
+                  <th>Nieruchomość</th>
+                  <th>Kategoria</th>
+                  <th>Kwota</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body">
+                <!-- Renderowane przez JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

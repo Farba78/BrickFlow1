@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrickFlow – Rynek nieruchomości</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Market page specific styles */
+    .market-filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label { font-size: 12px; color: var(--text-muted); }
+    .filter-input, .filter-select { 
+      padding: 8px 10px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border); 
+      background: var(--surface-soft);
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+    }
+
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+    .listing-card { 
+      background: #fff; 
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      overflow: hidden; 
+      display: flex; 
+      flex-direction: column;
+      transition: box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .listing-card:hover { box-shadow: 0 4px 16px rgba(16,24,39,0.1); }
+
+    .listing-top { 
+      display: flex; 
+      gap: 12px; 
+      padding: 12px; 
+      align-items: center; 
+    }
+
+    .listing-thumb { 
+      width: 88px; 
+      height: 64px; 
+      border-radius: 8px; 
+      background-size: cover; 
+      background-position: center; 
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Property thumbnail background colors */
+    .property-thumb-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .property-thumb-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .property-thumb-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+    .listing-meta { flex: 1; }
+    .listing-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+    .listing-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    
+    .listing-bottom { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 10px 12px; 
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .btn-left { 
+      background: transparent; 
+      border: 1px solid var(--navy); 
+      color: var(--navy); 
+      padding: 6px 10px; 
+      border-radius: 8px; 
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+    .btn-left:hover { background: var(--navy); color: #fff; }
+
+    .btn-right { 
+      background: var(--navy); 
+      color: #fff; 
+      border: none; 
+      padding: 6px 10px; 
+      border-radius: 8px; 
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+    .btn-right:hover { background: #0d111f; }
+
+    .recommended { margin-bottom: 24px; }
+    .recommended-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--navy); }
+
+    /* Modal */
+    .modal-backdrop { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.45); 
+      display: none; 
+      align-items: center; 
+      justify-content: center; 
+      z-index: 60; 
+    }
+
+    .modal { 
+      width: min(720px, 95%); 
+      background: #fff; 
+      border-radius: 12px; 
+      padding: 24px; 
+      max-height: 90vh; 
+      overflow: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .modal-content {
+      margin-top: 16px;
+    }
+
+    .detail-section {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .detail-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .detail-description {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .recommendation-box {
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.1) 0%, rgba(34, 197, 94, 0.1) 100%);
+      border-left: 4px solid var(--positive);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .trade-info {
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trade-info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .trade-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trade-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trade-row label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .trade-row input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .trade-row input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .trade-summary {
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .payment-option:hover {
+      background: var(--surface-soft);
+      border-color: var(--navy);
+    }
+
+    .payment-option input[type="radio"] {
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .payment-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+    }
+
+    .payment-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .confirmation-box {
+      background: linear-gradient(135deg, rgba(16, 24, 39, 0.05) 0%, rgba(199, 163, 90, 0.05) 100%);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+      background: var(--surface-soft);
+      border-color: var(--navy);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0d111f;
+      box-shadow: 0 4px 12px rgba(16, 24, 39, 0.2);
+    }
+
+    @media (max-width: 700px) {
+      .market-filters { 
+        flex-direction: column; 
+      }
+
+      .filter-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        grid-column: 1 / -1;
+      }
+
+      .listing-top { 
+        flex-direction: column; 
+        align-items: flex-start; 
+      }
+
+      .listing-thumb { 
+        width: 100%; 
+        height: 140px; 
+      }
+
+      .listings-grid { 
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 18px;
+      }
+
+      .modal-title {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <script defer src="moje-nieruchomosci.js"></script>
+  <script defer src="rynek-nieruchomosci.js"></script>
+</head>
+<body class="app-shell">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><div class="brand-mark">BF</div>
+        <div class="brand-text"><div class="brand-name">BrickFlow</div><div class="brand-tagline">Private Real Estate Investing</div></div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-info"><div class="user-name">Szymon Farion</div><div class="user-role">Klient indywidualny</div></div>
+        <div class="user-avatar">SF</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="container main-nav-inner">
+      <a href="app.html" class="nav-link">Panel główny</a>
+      <a href="moje-nieruchomosci.html" class="nav-link">Moje nieruchomości</a>
+      <a href="finanse-cashflow.html" class="nav-link">Finanse i cashflow</a>
+      <a href="rynek-nieruchomosci.html" class="nav-link nav-link-active">Rynek nieruchomości</a>
+      <button class="nav-link">Newsy i analizy</button>
+      <button class="nav-link">Partnerzy i doradcy</button>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <div class="container app-main-inner">
+      <section class="section">
+        <header class="section-header">
+          <p class="section-eyebrow">Rynek</p>
+          <h1 class="section-title">Rynek nieruchomości — oferty</h1>
+          <p class="section-lead">Przeglądaj oferty, filtruj zaawansowanie i inwestuj w „cegiełki” — handel przypomina giełdę papierów wartościowych.</p>
+        </header>
+
+        <!-- Filters -->
+        <div class="market-filters" id="market-filters">
+          <div class="filter-group">
+            <label class="filter-label">Typ najmu</label>
+            <select id="filter-tenant" class="filter-select">
+              <option value="any">Wszystkie</option>
+              <option value="Długoterminowy">Długoterminowy</option>
+              <option value="Krótkoterminowy">Krótkoterminowy</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Status nieruchomości</label>
+            <select id="filter-status" class="filter-select">
+              <option value="any">Wszystkie</option>
+              <option value="existing">Gotowe / mieszkalne</option>
+              <option value="construction">W budowie</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Powierzchnia (m²)</label>
+            <input id="filter-area-min" class="filter-input" type="number" placeholder="min" />
+            <input id="filter-area-max" class="filter-input" type="number" placeholder="max" />
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Cena (zł)</label>
+            <input id="filter-price-min" class="filter-input" type="number" placeholder="min" />
+            <input id="filter-price-max" class="filter-input" type="number" placeholder="max" />
+          </div>
+
+          <div style="align-self:end;">
+            <button id="filter-apply" class="property-details-btn">Pokaż</button>
+          </div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="recommended">
+          <div class="recommended-title">Polecane</div>
+          <div class="listings-grid" id="recommended-list">
+            <!-- Recommended properties are rendered dynamically by `rynek-nieruchomosci.js` -->
+          </div>
+        </div>
+
+        <!-- All listings -->
+        <div>
+          <div class="recommended-title">Wszystkie oferty (30 dostępnych)</div>
+          <div class="listings-grid" id="all-listings">
+            <!-- All listings are rendered dynamically by `rynek-nieruchomosci.js` -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" id="modal-root">
+      <!-- content populated by JS -->
+    </div>
+  </div>
+
+</body>
+</html>
